@@ -114,8 +114,8 @@ a.soon:active{transform:scale(.97)}
    ٢) الصورة تقف، وتتغبّش وتذوب من تحت، ويطلع القسم التالي من بين يديها وكلامه يضيء كلمة كلمة.
    ‏--x: كم يبقى القسم التالي بعيداً عن الصورة أول ما تقف. ‏--s: طول وقفتها */
 .st{display:contents}
-.mo{--s:80vh;--x:22vh}
-.mo .look+section{--x:44vh}
+.mo{--s:112vh;--x:54vh}
+@media (min-width:920px){.mo{--s:106vh;--x:28vh}.mo .look+section{--x:46vh}}
 .pin{display:flow-root}
 .mo .scn::after{content:"";display:block;height:var(--s)}
 .mo .scn+section{z-index:1;margin-top:calc(var(--x) - var(--s) - var(--sec));pointer-events:none}   /* حافته الشفافة فوق الصورة لا تمنع لمسها */

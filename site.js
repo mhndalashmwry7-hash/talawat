@@ -93,7 +93,7 @@ if(D&&!calm){
  const cl=v=>v<0?0:v>1?1:v,wide=matchMedia('(min-width:920px)');
  const fx=(e,k)=>{k=Math.round(k*50)/50;if(e.k===k)return;e.k=k;e.style.filter=k?'blur('+(k*9).toFixed(1)+'px)':'';e.style.opacity=k?(1-k).toFixed(2):''};
  /* الذوبان: p من ٠ إلى ١، وبين a وb (بالبكسل من أعلى الصورة) تختفي الصورة تدريجياً، وما بعد b ذهب كله */
- const melt=(m,p,a,b)=>{const z=p>=.9;if(m.z!==z){m.z=z;m.style.opacity=z?0:''}const v=p>0&&!z,g=v?'linear-gradient(#000 '+Math.round(a)+'px,transparent '+Math.round(b)+'px)':'',f=v?'blur('+(9*cl(p*1.8)).toFixed(1)+'px)'+(p>.5?' opacity('+(1-cl((p-.5)/.4)).toFixed(2)+')':''):'';if(m.g!==g){m.g=g;m.style.webkitMaskImage=g;m.style.maskImage=g}if(m.f!==f){m.f=f;m.style.filter=f}};
+ const melt=(m,p,a,b)=>{const z=p>=.97;if(m.z!==z){m.z=z;m.style.opacity=z?0:''}const v=p>0&&!z,g=v?'linear-gradient(#000 '+Math.round(a)+'px,transparent '+Math.round(b)+'px)':'',f=v?'blur('+(9*cl(p*1.25)).toFixed(1)+'px)'+(p>.55?' opacity('+(1-cl((p-.55)/.42)).toFixed(2)+')':''):'';if(m.g!==g){m.g=g;m.style.webkitMaskImage=g;m.style.maskImage=g}if(m.f!==f){m.f=f;m.style.filter=f}};
  const split=e=>{const o=[];for(const t of [...e.childNodes])if(t.nodeType===3){const f=document.createDocumentFragment();t.data.split(/(\s+)/).forEach(w=>{if(/\S/.test(w)){const q=document.createElement('span');q.className='q';q.textContent=w;f.append(q);o.push(q)}else if(w)f.append(w)});t.replaceWith(f)}return o};
  const phone=$('#demo'),light=$('.hero .lat');
  const scn=[...document.querySelectorAll('.scn')].map((s,i)=>{const h=$('h2',s.nextElementSibling),m=$('.mlt',s);return{h,m,hero:!i,pin:$('.pin',s),box:m.firstElementChild,cover:[...$('.tx',s).children].reverse(),q:[...split(h),...split(h.nextElementSibling)],on:-1}});
@@ -110,12 +110,12 @@ if(D&&!calm){
   const G=scn.map(c=>({y:c.h.getBoundingClientRect().top,m:c.m.getBoundingClientRect(),t:c.box.getBoundingClientRect().top,r:c.cover.map(e=>e.getBoundingClientRect())})),
    U=wide.matches?[]:slide.map(c=>[c.box.getBoundingClientRect().top,c.cover.map(e=>e.getBoundingClientRect())]);
   slide.forEach((c,i)=>c.cover.forEach((e,j)=>fx(e,U[i]?under(U[i][1][j],U[i][0]):0)));
-  scn.forEach((c,i)=>{const {y,m,t,r}=G[i],p=cl((H*.97-y)/(H*.55)),b=y-m.top-H*.035;
-   melt(c.m,p,b-(.06+.5*cl(p*2.2))*H,b);
-   const n=Math.ceil(cl((.94*H-y)/(.48*H))*c.q.length);if(n!==c.on){c.on=n;c.q.forEach((e,j)=>e.classList.toggle('l',j<n))}
+  scn.forEach((c,i)=>{const {y,m,t,r}=G[i],p=cl((H*.98-y)/(H*.62)),b=y-m.top-H*.035;
+   melt(c.m,p,b-(.06+.44*cl(p*1.5))*H,b);
+   const n=Math.ceil(cl((.94*H-y)/(.54*H))*c.q.length);if(n!==c.on){c.on=n;c.q.forEach((e,j)=>e.classList.toggle('l',j<n))}
    /* الكلام يتغبّش قبل ما تغطيه الصورة. وفي الشاشة العريضة الصورة بجانبه، فيذوب معها */
-   let far=0;c.cover.forEach((e,j)=>{far=Math.max(cl(p*2.4-.3),c.hero&&wide.matches?0:under(r[j],t));fx(e,far)});
-   if(c.hero){dim=1-.8*p;if(p>0||scrollY>60)hold=false;stage(p<.3);if(lens)lens(far)}else dim*=1-p});
+   let far=0;c.cover.forEach((e,j)=>{far=Math.max(cl(p*1.9-.2),c.hero&&wide.matches?0:under(r[j],t));fx(e,far)});
+   if(c.hero){dim=1-.8*p;if(p>0||scrollY>60)hold=false;stage(p<.4);if(lens)lens(far)}else dim*=1-p});
   light.style.opacity=dim.toFixed(2);
  };
  /* ===== العدسة: تمشي على العنوان كلمة كلمة وتقف على آخره، وترجع خلف الجوال إذا نزل القارئ ===== */
