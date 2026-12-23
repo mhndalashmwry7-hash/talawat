@@ -1,31 +1,159 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-store="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>تلاوات</title>
-<meta name="description" content="تلاوات: تطبيق لقراءة القرآن الكريم ومتابعة التلاوة بالصوت وكشف الأخطاء.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>تلاوات: مصحف يتابع تلاوتك كلمة كلمة</title>
+<meta name="description" content="تلاوات تطبيق لقراءة القرآن الكريم ومتابعة التلاوة بالصوت: يتابعك كلمة كلمة، ويبيّن الخطأ في مكانه، ومعه التفاسير وأصوات القرّاء وألوان التجويد.">
+<meta name="theme-color" content="#100f0d">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://tilawats0.github.io/talawat/">
+<link rel="alternate" hreflang="ar" href="https://tilawats0.github.io/talawat/">
+<link rel="alternate" hreflang="en" href="https://tilawats0.github.io/talawat/en.html">
+<link rel="alternate" hreflang="x-default" href="https://tilawats0.github.io/talawat/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="تلاوات">
+<meta property="og:title" content="مصحف يتابع تلاوتك كلمة كلمة">
+<meta property="og:description" content="تطبيق لقراءة القرآن الكريم ومتابعة التلاوة بالصوت.">
+<meta property="og:url" content="https://tilawats0.github.io/talawat/">
+<meta property="og:image" content="https://tilawats0.github.io/talawat/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="مصحف يتابع تلاوتك كلمة كلمة">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="fonts/amiri-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/readex-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/fat.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+<script type="application/json" id="data">{"fat":{"s":[400,185],"w":[[295,246,31,29,346,122,295.2,233.5,30.1,40.2,0],[257,236,32,32,368,83,257.2,233.5,30.6,40.2,0],[195,236,56,39,178,0,195.0,233.5,54.7,40.2,0],[132,236,57,39,236,0,132.3,233.5,55.2,40.2,0],[93,235,29,37,253,42,91.7,233.5,32.1,40.2,1],[278,301,51,29,0,156,277.2,301.1,49.9,40.2,0],[245,305,25,30,288,122,244.9,301.1,24.8,40.2,0],[207,310,29,30,315,122,206.7,301.1,30.6,40.2,0],[131,303,70,33,226,83,130.5,301.1,68.7,40.2,0],[91,302,29,37,284,42,89.9,301.1,32.1,40.2,1],[323,371,56,39,295,0,322.8,368.6,54.7,40.2,0],[260,371,57,39,0,42,260.1,368.6,55.2,40.2,0],[221,370,29,37,315,42,219.4,368.6,32.1,40.2,1],[168,377,43,27,147,156,167.6,368.6,43.3,40.2,0],[133,378,27,32,0,122,132.9,368.6,27.2,40.2,0],[80,371,47,40,0,0,80.2,368.6,45.2,40.2,0],[41,370,29,37,346,42,39.6,368.6,32.1,40.2,1],[323,441,37,32,29,122,322.5,436.1,35.4,40.2,0],[275,442,40,28,105,156,274.6,436.1,40.5,40.2,0],[221,441,46,31,178,122,221.2,436.1,45.9,40.2,0],[153,440,60,31,226,122,152.4,436.1,61.3,40.2,0],[113,437,29,37,0,83,111.8,436.1,32.1,40.2,1],[58,438,47,32,68,122,58.1,436.1,45.2,40.2,0],[329,506,63,34,161,83,328.6,503.6,61.7,40.2,0],[245,505,78,40,49,0,244.8,503.6,76.3,40.2,0],[206,505,29,37,31,83,204.1,503.6,32.1,40.2,1],[145,511,50,29,53,156,144.6,503.6,51,40.2,0],[92,501,47,40,129,0,92.0,503.6,45.2,40.2,0],[26,501,59,32,117,122,25.8,503.6,58.7,40.2,0],[277,574,53,38,59,42,276.9,571.2,53.4,40.2,0],[232,575,37,36,93,83,234.8,571.2,34.6,40.2,0],[147,572,82,38,114,42,146.6,571.2,80.8,40.2,0],[86,574,53,38,198,42,85.7,571.2,53.4,40.2,0],[253,640,27,35,132,83,251.9,638.7,28.3,40.2,0],[178,641,68,33,298,83,177.4,638.7,67.0,40.2,0],[138,640,29,37,62,83,136.8,638.7,32.1,40.2,1]]},"ikh":{"s":[400,139],"w":[[287,31,32,46,323,0,287.2,20,32.8,68.8,0],[240,34,35,42,153,54,243.8,20,32.3,68.8,0],[192,30,42,37,294,54,191.2,20,41.5,68.8,0],[132,24,49,42,190,54,131.5,20,48.6,68.8,0],[79,29,39,50,105,0,76.0,20,44.4,68.8,1],[249,99,43,37,338,54,248.3,88.8,41.5,68.8,0],[162,99,77,37,0,102,161.7,88.8,75.5,68.8,0],[109,97,39,50,146,0,106.2,88.8,44.4,68.8,1],[291,169,24,52,0,0,291.0,157.6,24.5,68.8,0],[245,175,35,36,79,102,244.1,157.6,35.8,68.8,0],[195,169,37,52,26,0,194.3,157.6,38.8,68.8,0],[137,168,46,46,0,54,136.1,157.6,47.1,68.8,0],[83,166,39,50,187,0,80.6,157.6,44.4,68.8,1],[330,237,38,52,65,0,330.1,226.4,38.8,68.8,0],[252,240,67,43,84,54,251.4,226.4,67.6,68.8,0],[206,230,34,44,48,54,206.5,226.4,33.8,68.8,0],[143,233,52,49,269,0,142.4,226.4,53.0,68.8,0],[81,230,51,42,241,54,82.7,226.4,48.6,68.8,0],[30,235,39,50,228,0,27.2,226.4,44.4,68.8,1]]}}</script>
 </head>
-<body>
-<main>
-  <div class="top"><img src="icon.png" alt=""><b>تلاوات</b></div>
-  <h1>تطبيق لقراءة القرآن الكريم ومتابعة التلاوة بالصوت</h1>
-  <p>تقرأ من المصحف بصوتك، والتطبيق يتابعك كلمة كلمة ويبيّن لك الأخطاء. ومعه التفاسير وأصوات القرّاء والمراجعة.</p>
-  <div class="links">
-    <a href="privacy.html">سياسة الخصوصية</a>
-    <a href="https://www.instagram.com/tilawats0">إنستغرام</a>
-    <a href="https://www.youtube.com/@tilawats0">يوتيوب</a>
-    <a href="https://www.tiktok.com/@tilawats0">تيك توك</a>
-    <a href="https://x.com/tilawats0">إكس</a>
+<body class="home">
+<a class="skip" href="#main">إلى المحتوى</a>
+<header class="nav glass lg">
+  <a class="brand" href="./"><img src="icon.png" width="36" height="36" alt=""><b>تلاوات</b></a>
+  <nav aria-label="أقسام الصفحة"><a href="#mushaf">المصحف</a><a href="#tajweed">التجويد</a><a href="#hifz">الحفظ</a></nav>
+  <a class="lng" href="en.html" hreflang="en" lang="en">English</a>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="lat" aria-hidden="true"></div>
+  <div class="tx">
+    <h1>مصحف يتابع تلاوتك كلمة كلمة</h1>
+    <p class="lead">تلاوات تطبيق لقراءة القرآن الكريم ومتابعة التلاوة بالصوت. <span data-s="1">اقرأ، فتضيء الكلمة التي تقرؤها.</span> <span data-s="2">إذا أخطأت احمرّت في مكانها،</span> <span data-s="3">فتعيدها وتكمل.</span></p>
+    <p class="soon glass lg" data-get="حمّله من Google Play">قريباً على Google Play</p>
   </div>
-  <hr>
-  <div lang="en">
-    <h1>Talawat</h1>
-    <p>A Quran app that follows your recitation by voice, word by word, and shows your mistakes. With tafsirs, reciters and review.</p>
-    <div class="links"><a href="privacy.html#en">Privacy policy</a></div>
+  <div class="phone" id="demo">
+    <div class="scr">
+      <img src="img/fat.webp" width="1000" height="2112" alt="سورة الفاتحة في تطبيق تلاوات، بإطار السورة وألوان التجويد.">
+      <div class="live" aria-hidden="true"></div>
+      <button class="play" type="button" hidden aria-label="ابدأ التلاوة" data-start="ابدأ التلاوة" data-stop="إيقاف"><i class="fill"></i><i class="ic"></i><span>ابدأ التلاوة</span></button>
+    </div>
   </div>
+</section>
+
+<section class="look" id="mushaf">
+  <h2>صفحات المصحف نفسها، بمظهر ليلي ونهاري</h2>
+  <p>٦٠٤ صفحات بالرسم العثماني، تبدأ كل صفحة وتنتهي حيث تعوّدت في المصحف المطبوع. اسحب الخط يميناً ويساراً لترى المظهرين.</p>
+  <div class="cmp">
+    <picture><source media="(max-width:719px)" srcset="img/page-dark-m.webp" width="1116" height="1341"><img src="img/page-dark.webp" width="2000" height="1200" loading="lazy" decoding="async" alt="صفحة ٦٠٤ من المصحف بالمظهر الليلي: سورة الإخلاص وما بعدها."></picture>
+    <picture class="day"><source media="(max-width:719px)" srcset="img/page-light-m.webp" width="1116" height="1341"><img src="img/page-light.webp" width="2000" height="1200" loading="lazy" decoding="async" alt="الصفحة نفسها بالمظهر النهاري."></picture>
+    <input type="range" min="0" max="100" value="50" dir="ltr" aria-label="قارن بين المظهر الليلي والنهاري">
+    <i class="bar" aria-hidden="true"><i class="knob glass lg"></i></i>
+  </div>
+</section>
+
+<section class="taj" id="tajweed">
+  <h2>أحكام التجويد بألوانها</h2>
+  <p>لكل حكم لونه على حروف المصحف، وتطفئ الألوان متى شئت. اختر حكماً لترى حروفه وحدها في هذه الآية.</p>
+  <div class="tj">
+    <div class="verse" role="img" aria-label="وَاللَّهُ خَلَقَ كُلَّ دَابَّةٍ مِنْ مَاءٍ فَمِنْهُمْ مَنْ يَمْشِي عَلَىٰ بَطْنِهِ وَمِنْهُمْ مَنْ يَمْشِي عَلَىٰ رِجْلَيْنِ وَمِنْهُمْ مَنْ يَمْشِي عَلَىٰ أَرْبَعٍ يَخْلُقُ اللَّهُ مَا يَشَاءُ إِنَّ اللَّهَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ (سورة النور، الآية ٤٥)"><i class="m0"></i><i class="m1"></i><i class="m2"></i><i class="m3"></i><i class="m4"></i><i class="m5"></i><i class="m6"></i><i class="m7"></i></div>
+    <fieldset class="keys"><legend class="vh">حكم التجويد</legend><label class="c0"><input type="radio" name="r" value="0" checked><span>كل الأحكام</span></label><label class="c2"><input type="radio" name="r" value="2"><span><i></i>مدّ ٦ حركات</span></label><label class="c1"><input type="radio" name="r" value="1"><span><i></i>مدّ ٤ أو ٥ حركات</span></label><label class="c3"><input type="radio" name="r" value="3"><span><i></i>مدّ حركتين</span></label><label class="c6"><input type="radio" name="r" value="6"><span><i></i>غنّة</span></label><label class="c5"><input type="radio" name="r" value="5"><span><i></i>قلقلة</span></label><label class="c4"><input type="radio" name="r" value="4"><span><i></i>تفخيم</span></label></fieldset>
+    <div class="notes"><p class="n0">سورة النور، الآية ٤٥. اجتمعت فيها الأحكام الستة كلها.</p><p class="n2">المد اللازم: حرف مدّ بعده سكون ثابت في نفس الكلمة، وغالباً حرف مشدّد. يُمدّ ست حركات في الوصل والوقف.</p><p class="n1">المد المتصل والمنفصل: حرف مدّ بعده همزة، في نفس الكلمة أو في أول الكلمة التالية.</p><p class="n3">المد الطبيعي: حرف مدّ ليس بعده همز ولا سكون. يُمدّ حركتين فقط.</p><p class="n6">صوت من الأنف بمقدار حركتين، كما في النون والميم المشدّدتين والإدغام والإخفاء.</p><p class="n5">ارتداد خفيف في الصوت إذا سكن أحد حروف «قطب جد»، ويقوى إذا وقفت عليه.</p><p class="n4">حروف تُنطق بامتلاء الفم، ومعها الراء إذا فُتحت أو ضُمّت.</p></div>
+  </div>
+</section>
+
+<section class="ayah">
+  <div class="tx">
+    <h2>كل آية ومعها تفسيرها وتلاوتها</h2>
+    <p>اضغط ضغطة مطوّلة على أي آية، فتفتح لك قائمتها.</p>
+    <fieldset class="tabs glass"><legend class="vh">كل آية ومعها تفسيرها وتلاوتها</legend>
+      <label><input type="radio" name="t" value="1" checked><span>التفسير</span></label>
+      <label><input type="radio" name="t" value="2"><span>القرّاء</span></label>
+      <label><input type="radio" name="t" value="3"><span>المتشابهات</span></label>
+    </fieldset>
+    <div class="notes"><p class="n1">ثمانية تفاسير، منها ابن كثير والطبري والقرطبي والسعدي، مع بحث داخل التفسير. كلها داخل التطبيق وتعمل بلا إنترنت.</p><p class="n2">إحدى عشرة تلاوة، منها المنشاوي والحصري وعبد الباسط. نزّل ما تريد واسمعه بلا إنترنت، والمصحف يتابع القارئ كلمة كلمة.</p><p class="n3">الآيات التي تشبهها في اللفظ، والمواضع المتشابهة ملوّنة، فلا تختلط عليك في الحفظ.</p></div>
+  </div>
+  <div class="phone"><div class="scr">
+    <img class="p1" src="img/tafsir.webp" width="900" height="1900" loading="lazy" decoding="async" alt="تفسير ابن كثير للآية ٩ من سورة الإسراء داخل التطبيق.">
+    <img class="p2" src="img/reciters.webp" width="900" height="1900" loading="lazy" decoding="async" alt="قائمة القرّاء في التطبيق.">
+    <img class="p3" src="img/similar.webp" width="900" height="1900" loading="lazy" decoding="async" alt="المتشابهات: الآية ٩ من سورة الإسراء والآية ٢ من سورة الكهف.">
+  </div></div>
+</section>
+
+<section class="hifz" id="hifz">
+  <div class="tx">
+    <h2>أخفِ الآيات واختبر حفظك</h2>
+    <p>تختفي الصفحة، وكل كلمة تقرؤها صحيحة تظهر في مكانها. جرّبها هنا بالضغط بدل الصوت.</p>
+  </div>
+  <div class="mem">
+    <p class="vh">قُلْ هُوَ اللَّهُ أَحَدٌ. اللَّهُ الصَّمَدُ. لَمْ يَلِدْ وَلَمْ يُولَدْ. وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ.</p>
+    <div class="sheet" aria-hidden="true"><img src="img/ikh-top.webp" width="1236" height="342" loading="lazy" decoding="async" alt=""><div class="lines"><noscript><img src="img/ikh.webp" width="1188" height="906" alt=""></noscript></div></div>
+    <button class="btn glass" type="button" hidden data-next="أظهر الكلمة التالية" data-again="أخفِ الآيات">أظهر الكلمة التالية</button>
+  </div>
+  <div class="phone"><div class="scr"><img src="img/wird.webp" width="900" height="1900" loading="lazy" decoding="async" alt="صفحة «ورد حافظ القرآن»: ورد اليوم، وسجل الأخطاء في كل جزء."></div></div>
+  <div class="tx wd-t">
+    <h3>ورد حافظ القرآن</h3>
+    <p>حدّد مقدارك اليومي، والتطبيق يحفظ أين وصلت، ويسجّل أخطاءك في كل جزء لتعود إليها.</p>
+  </div>
+</section>
+
+<section class="share">
+  <div class="tx">
+    <h2>أرسل الآية لمن تحب</h2>
+    <p>صورة جاهزة للآية، أو تلاوتها بصوت القارئ الذي اخترته، أو نصها، أو صفحتها كاملة من المصحف.</p>
+  </div>
+  <div class="cardw"><div class="lat" aria-hidden="true"></div><div class="card"><img src="img/card.webp" width="960" height="896" loading="lazy" decoding="async" alt="الَّذِينَ آمَنُوا وَتَطْمَئِنُّ قُلُوبُهُمْ بِذِكْرِ اللَّهِ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ (سورة الرعد، الآية ٢٨)"></div></div>
+</section>
+
+<section class="facts">
+  <div class="lat" aria-hidden="true"></div>
+  <div class="panel glass">
+    <h2>صوتك يبقى في جوالك</h2>
+    <p>يتعرّف التطبيق على تلاوتك داخل الجوال نفسه، فلا يُسجَّل صوتك ولا يُرسَل إلى أي مكان.</p>
+    <dl>
+      <div><dt>بلا إعلانات</dt><dd>ولا أدوات تتبّع، ولا نبيع بياناتك ولا نشاركها.</dd></div>
+      <div><dt>بلا إنترنت</dt><dd>المصحف ومتابعة التلاوة والتفاسير، وكل قارئ تنزّله.</dd></div>
+      <div><dt>اثنتا عشرة لغة</dt><dd>للواجهة، منها الإنجليزية والتركية والأوردية والإندونيسية.</dd></div>
+      <div><dt>المتابعة مجانية</dt><dd>أما كشف الأخطاء والدرس وورد الحافظ ففي اشتراك «الملاحظ».</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="end">
+  <div class="seal">
+    <div class="lat" aria-hidden="true"></div>
+    <picture><source media="(max-width:719px)" srcset="img/close-m.webp" width="704" height="456"><img src="img/close-d.webp" width="1960" height="242" loading="lazy" decoding="async" alt="وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِنْ مُدَّكِرٍ"></picture>
+    <p class="ref">سورة القمر، الآية ١٧</p>
+  </div>
+  <p class="soon glass" data-get="حمّله من Google Play">قريباً على Google Play</p>
+</section>
 </main>
+
+<footer>
+  <img src="img/emblem.webp" width="112" height="112" loading="lazy" decoding="async" alt="تلاوات">
+  <ul>
+    <li><a href="privacy.html">سياسة الخصوصية</a></li>
+    <li><a href="https://www.instagram.com/tilawats0" rel="noopener">إنستغرام</a></li>
+    <li><a href="https://www.youtube.com/@tilawats0" rel="noopener">يوتيوب</a></li>
+    <li><a href="https://www.tiktok.com/@tilawats0" rel="noopener">تيك توك</a></li>
+    <li><a href="https://x.com/tilawats0" rel="noopener">إكس</a></li>
+  </ul>
+  <p>نص الآيات لقارئ الشاشة من <a href="https://tanzil.net" rel="noopener">مشروع تنزيل</a>.</p>
+</footer>
 </body>
 </html>
