@@ -2,6 +2,9 @@
 (()=>{
 const R=document.documentElement,$=(s,r=document)=>r.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
+/* ما ينفتح داخل صفحة موقع ثاني (أحد يحط موقعنا داخل موقعه كأنه له): يطلع لنافذته، ولو انمنع ما يظهر شيء */
+if(top!==self){R.hidden=true;try{top.location.replace(location.href)}catch(e){}return}
+
 /* عند نزول التطبيق: نضع رابط المتجر في data-store، فيصير «قريباً» زراً، وجوال أندرويد ينتقل للمتجر مباشرة (إلا مع ?stay) */
 const store=R.dataset.store;
 if(store){
